@@ -20,6 +20,9 @@ export const metadata: Metadata = {
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "ForConnect" }],
     type: "website",
   },
+  verification: {
+    google: "ewHPBS07OmMjfc3LO9rTkUS2IyRkp7i8FxY9Mswd-rg",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
