@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Snimak poziva</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0b1b33; color: #fff; margin: 0;
+         min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .card { background: #12284a; padding: 32px; border-radius: 16px; width: min(92vw, 520px);
+          box-shadow: 0 8px 30px rgba(0,0,0,.4); text-align: center; }
+  h1 { font-size: 20px; margin: 0 0 20px; }
+  audio { width: 100%; }
+  a { color: #2ee6d0; font-size: 14px; display: inline-block; margin-top: 16px; }
+  #err { color: #ff8a8a; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🎧 Snimak poziva</h1>
+  <div id="box"></div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('box');
+  var u = new URLSearchParams(location.search).get('u');
+  var ok = false;
+  try {
+    var url = new URL(u);
+    ok = url.protocol === 'https:' && /\.cloudfront\.net$/.test(url.hostname);
+  } catch (e) {}
+  if (!ok) {
+    var p = document.createElement('p');
+    p.id = 'err';
+    p.textContent = 'Nevažeći ili nedostajući link snimka.';
+    box.appendChild(p);
+    return;
+  }
+  var a = document.createElement('audio');
+  a.controls = true;
+  a.preload = 'metadata';
+  a.src = url.href;
+  box.appendChild(a);
+  var d = document.createElement('a');
+  d.href = url.href;
+  d.textContent = 'Preuzmi fajl';
+  d.setAttribute('download', 'snimak.wav');
+  box.appendChild(d);
+})();
+</script>
+</body>
+</html>
